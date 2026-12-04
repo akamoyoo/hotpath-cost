@@ -251,7 +251,7 @@ excess-level search fixes it; two new unit tests fail without the change (four f
 with it, the other 152 test cases give the same results before and after, and the 20,000-action flow
 no longer throws. Reported and fixed upstream:
 [liquibook#44](https://github.com/enewhuis/liquibook/issues/44),
-[liquibook#45](https://github.com/enewhuis/liquibook/pull/45).
+[liquibook#45](https://github.com/enewhuis/liquibook/pull/45), merged by the maintainer on December 4, 2026.
 
 The tool was built to count allocations; this was a correctness bug, found because an exception is an
 allocation and the exploration was looking for allocations the static analysis predicted.

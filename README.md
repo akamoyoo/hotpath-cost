@@ -25,20 +25,20 @@ ordinary refactorings; some leave within days and some stay for a year. Drawn fr
 
 Applied to 42 open-source C++ libraries used in trading, messaging and numerics (27,997 library
 commits replayed, 148 open pull requests checked). What we reported upstream, with a fix where one
-was ours to write. One fix was merged (MPMCQueue), two are under review (Liquibook, hffix), and one we
-withdrew after the maintainer's review showed it slower on messages we had not timed (msgpack-c):
+was ours to write. Two fixes were merged (MPMCQueue, Liquibook), one is under review (hffix), and one we withdrew
+after the maintainer's review showed it slower on messages we had not timed (msgpack-c):
 
 ### Accepted upstream
 
 | library | what the tool found | found by | our change |
 |---|---|---|---|
 | [MPMCQueue](https://github.com/rigtorp/MPMCQueue) (lock-free queue) | **1.7x slower with GCC than with clang**: a 64-bit division by the capacity, done twice per operation | the compiler matrix, then machine-code facts | [issue #57](https://github.com/rigtorp/MPMCQueue/issues/57) and a four-line fix, merged by the author ([PR #58](https://github.com/rigtorp/MPMCQueue/pull/58)): 52.5 -> 29.6 ns with GCC, faster with clang too |
+| [Liquibook](https://github.com/enewhuis/liquibook) (order book) | **An out-of-bounds write.** `Depth::find_level` returns a past-the-end pointer instead of `nullptr`, so fills of a triggered stop order overwrite the book's members; in ordinary order flow | a random order flow aimed at the paths the static analysis listed, which surfaced an unexpected exception | [issue #44](https://github.com/enewhuis/liquibook/issues/44) and the fix with two regression tests, merged by the maintainer ([PR #45](https://github.com/enewhuis/liquibook/pull/45)) |
 
 ### Reported upstream, under review
 
 | library | what the tool found | found by | our report |
 |---|---|---|---|
-| [Liquibook](https://github.com/enewhuis/liquibook) (order book) | **An out-of-bounds write.** `Depth::find_level` returns a past-the-end pointer instead of `nullptr`, so fills of a triggered stop order overwrite the book's members; in ordinary order flow | a random order flow aimed at the paths the static analysis listed, which surfaced an unexpected exception | [issue #44](https://github.com/enewhuis/liquibook/issues/44); fix with regression tests in [PR #45](https://github.com/enewhuis/liquibook/pull/45) |
 | [hffix](https://github.com/jamesdbrock/hffix) (FIX protocol) | **The same encoder 2.8x apart** between compilers and levels: an integer-to-ASCII helper left out of line converts constant tags at run time | the compiler matrix, then machine-code facts | [issue #63](https://github.com/jamesdbrock/hffix/issues/63); fix in [PR #64](https://github.com/jamesdbrock/hffix/pull/64) |
 | [Eigen](https://gitlab.com/libeigen/eigen) (linear algebra) | **Eigen 5's 4x4 Cholesky solve 1.48x slower than 3.4** with GCC; the step is one commit of April 2025 | instructions per call across the history, then timing | the bisection and timings, added to the maintainers' open [issue #3206](https://gitlab.com/libeigen/eigen/-/issues/3206) |
 | [parallel-hashmap](https://github.com/greg7mdp/parallel-hashmap) (hash map) | **An open "AVX2 optimization" that is slower** in every case measured, up to 42 % for missing keys in a large table | checking every open pull request, then a standalone benchmark | the benchmark, posted on [PR #167](https://github.com/greg7mdp/parallel-hashmap/pull/167#issuecomment-6961404564), whose open question was whether it helps |
@@ -51,7 +51,7 @@ withdrew after the maintainer's review showed it slower on messages we had not t
 
 The issues, pull requests and comments above were written and submitted by us (GitHub
 [akamoyoo](https://github.com/akamoyoo)), each with the numbers behind it; their state is as of
-November 17, 2026.
+December 4, 2026.
 
 ### Found in the history, already fixed upstream or by design
 
